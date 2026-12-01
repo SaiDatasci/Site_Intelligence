@@ -1,0 +1,62 @@
+/* Epidemiology & Prevalence module. Reuses the tokens defined in site-intelligence.css. */
+.si-prev-panel { padding: 16px 18px; display: grid; gap: 14px; }
+.si-prev-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.si-prev-header h2 { margin: 0; font-size: 15px; font-weight: 650; }
+
+.si-prev-sources { display: flex; gap: 6px; flex-wrap: wrap; }
+.si-prev-sourcetab {
+  padding: 5px 12px; font: inherit; font-size: 12.5px; cursor: pointer;
+  background: var(--si-surface); color: var(--si-text-muted);
+  border: 1px solid var(--si-border); border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: background .15s var(--si-ease), color .15s var(--si-ease), border-color .15s var(--si-ease);
+}
+.si-prev-sourcetab:hover { border-color: var(--si-border-strong); }
+.si-prev-sourcetab.is-active { background: var(--si-accent-soft); color: var(--si-accent); border-color: #c7d7fe; font-weight: 600; }
+.si-prev-tierdot { width: 6px; height: 6px; border-radius: 50%; background: var(--si-warn); }
+
+.si-prev-body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 16px; align-items: start; }
+.si-prev-map { position: relative; border-radius: var(--si-radius-sm); overflow: hidden; border: 1px solid var(--si-border); }
+.si-prev-map-empty {
+  display: grid; place-items: center; text-align: center; padding: 24px;
+  color: var(--si-text-muted); background: #fafbfc;
+  border: 1px dashed var(--si-border-strong); border-radius: var(--si-radius-sm);
+}
+.si-prev-legend { position: absolute; left: 10px; bottom: 10px; z-index: 500;
+  display: flex; align-items: center; gap: 4px; padding: 4px 8px; font-size: 11px;
+  background: rgba(255,255,255,.92); border-radius: 999px; box-shadow: var(--si-shadow-sm); }
+.si-prev-legend span { display: inline-flex; align-items: center; gap: 4px; color: var(--si-text-muted); }
+.si-prev-legend i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.si-prev-legend-nodata { margin-left: 6px; }
+
+.si-prev-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.si-prev-table th { text-align: left; padding: 6px 8px; font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--si-text-muted); border-bottom: 1px solid var(--si-border); }
+.si-prev-table td { padding: 7px 8px; border-bottom: 1px solid #f1f3f6; }
+.si-prev-value { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.si-prev-tier { margin-top: 10px; padding: 8px 10px; border-radius: var(--si-radius-sm); font-size: 12.5px; }
+.si-tier-exact { background: var(--si-good-soft); color: var(--si-good); }
+.si-tier-broader, .si-tier-narrower { background: var(--si-warn-soft); color: var(--si-warn); }
+.si-tier-manual { background: #f2f4f7; color: var(--si-text-muted); }
+
+.si-prev-footnote { margin: 10px 0 0; font-size: 12px; color: var(--si-text-muted); line-height: 1.5; }
+.si-prev-sourcebadge { background: var(--si-accent-soft); color: var(--si-accent); margin-right: 6px; }
+.si-prev-notes { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--si-text-muted); }
+.si-prev-unmapped { padding: 18px; border: 1px dashed var(--si-border-strong); border-radius: var(--si-radius-sm); background: #fafbfc; }
+.si-prev-unmapped code { background: #eef0f3; padding: 1px 4px; border-radius: 3px; }
+.si-error-inline { color: var(--si-bad); }
+
+.si-prev-skeleton { height: 320px; border-radius: var(--si-radius-sm);
+  background: linear-gradient(90deg, #eef0f3 25%, #f6f7f9 37%, #eef0f3 63%);
+  background-size: 400% 100%; animation: si-shimmer 1.3s var(--si-ease) infinite; }
+
+@media (max-width: 1180px) { .si-prev-body { grid-template-columns: 1fr; } }
+
+/* Watermark for the opt-in dev sample dataset — must stay unmissable. */
+.si-prev-sample {
+  position: absolute; z-index: 500; top: 8px; left: 8px; right: 8px;
+  padding: 6px 10px; border-radius: var(--si-radius-sm);
+  background: #7c2d12; color: #fff; font-size: 12px; font-weight: 650;
+  letter-spacing: .02em; text-align: center; pointer-events: none;
+}

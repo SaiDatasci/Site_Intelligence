@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<!DOCTYPE DescriptorRecordSet SYSTEM "https://www.nlm.nih.gov/databases/dtd/nlmdescriptorrecordset_20260101.dtd">
+<!-- Test fixture: structure mirrors NLM MeSH descriptor XML; content is abridged and for testing only. -->
+<DescriptorRecordSet LanguageCode="eng">
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D009369</DescriptorUI>
+  <DescriptorName><String>Neoplasms</String></DescriptorName>
+  <AllowableQualifiersList>
+   <AllowableQualifier><QualifierReferredTo><QualifierUI>Q000175</QualifierUI><QualifierName><String>diagnosis</String></QualifierName></QualifierReferredTo><Abbreviation>DI</Abbreviation></AllowableQualifier>
+  </AllowableQualifiersList>
+  <TreeNumberList><TreeNumber>C04</TreeNumber></TreeNumberList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0014585</ConceptUI>
+    <ConceptName><String>Neoplasms</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" IsPermutedTermYN="N" LexicalTag="NON" RecordPreferredTermYN="Y"><TermUI>T027977</TermUI><String>Neoplasms</String></Term>
+     <Term ConceptPreferredTermYN="N" IsPermutedTermYN="N" LexicalTag="NON" RecordPreferredTermYN="N"><TermUI>T027978</TermUI><String>Neoplasm</String></Term>
+     <Term ConceptPreferredTermYN="N" IsPermutedTermYN="N" LexicalTag="NON" RecordPreferredTermYN="N"><TermUI>T027979</TermUI><String>Tumors</String></Term>
+     <Term ConceptPreferredTermYN="N" IsPermutedTermYN="N" LexicalTag="NON" RecordPreferredTermYN="N"><TermUI>T027980</TermUI><String>Tumor</String></Term>
+    </TermList>
+   </Concept>
+   <Concept PreferredConceptYN="N">
+    <ConceptUI>M0014586</ConceptUI>
+    <ConceptName><String>Cancer</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" IsPermutedTermYN="N" LexicalTag="NON" RecordPreferredTermYN="N"><TermUI>T027981</TermUI><String>Cancer</String></Term>
+     <Term ConceptPreferredTermYN="N" IsPermutedTermYN="N" LexicalTag="NON" RecordPreferredTermYN="N"><TermUI>T027982</TermUI><String>Cancers</String></Term>
+     <Term ConceptPreferredTermYN="N" IsPermutedTermYN="N" LexicalTag="NON" RecordPreferredTermYN="N"><TermUI>T027983</TermUI><String>Malignancy</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D010051</DescriptorUI>
+  <DescriptorName><String>Ovarian Neoplasms</String></DescriptorName>
+  <TreeNumberList>
+   <TreeNumber>C04.588.322.455</TreeNumber>
+   <TreeNumber>C13.351.500.056.630.705</TreeNumber>
+  </TreeNumberList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0015530</ConceptUI>
+    <ConceptName><String>Ovarian Neoplasms</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T029725</TermUI><String>Ovarian Neoplasms</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T029726</TermUI><String>Neoplasms, Ovarian</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T029727</TermUI><String>Ovarian Cancer</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T029728</TermUI><String>Cancer of Ovary</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D000544</DescriptorUI>
+  <DescriptorName><String>Alzheimer Disease</String></DescriptorName>
+  <TreeNumberList>
+   <TreeNumber>C10.228.140.380.100</TreeNumber>
+   <TreeNumber>F03.615.400.100</TreeNumber>
+  </TreeNumberList>
+  <SeeRelatedList>
+   <SeeRelatedDescriptor><DescriptorReferredTo><DescriptorUI>D003704</DescriptorUI><DescriptorName><String>Dementia</String></DescriptorName></DescriptorReferredTo></SeeRelatedDescriptor>
+  </SeeRelatedList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0000732</ConceptUI>
+    <ConceptName><String>Alzheimer Disease</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T001613</TermUI><String>Alzheimer Disease</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T001614</TermUI><String>Alzheimer's Disease</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T001615</TermUI><String>Dementia, Alzheimer Type</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D003924</DescriptorUI>
+  <DescriptorName><String>Diabetes Mellitus, Type 2</String></DescriptorName>
+  <TreeNumberList>
+   <TreeNumber>C18.452.394.750.149</TreeNumber>
+   <TreeNumber>C19.246.300</TreeNumber>
+  </TreeNumberList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0006155</ConceptUI>
+    <ConceptName><String>Diabetes Mellitus, Type 2</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T011867</TermUI><String>Diabetes Mellitus, Type 2</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T011868</TermUI><String>Diabetes Mellitus, Type II</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T011869</TermUI><String>NIDDM</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T011870</TermUI><String>Type 2 Diabetes</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D002289</DescriptorUI>
+  <DescriptorName><String>Carcinoma, Non-Small-Cell Lung</String></DescriptorName>
+  <TreeNumberList>
+   <TreeNumber>C04.588.894.797.520.109.220.249</TreeNumber>
+   <TreeNumber>C08.381.540.140.500</TreeNumber>
+  </TreeNumberList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0003234</ConceptUI>
+    <ConceptName><String>Carcinoma, Non-Small-Cell Lung</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T005984</TermUI><String>Carcinoma, Non-Small-Cell Lung</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T005985</TermUI><String>NSCLC</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D004194</DescriptorUI>
+  <DescriptorName><String>Disease</String></DescriptorName>
+  <TreeNumberList><TreeNumber>C23.550.288</TreeNumber></TreeNumberList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0006517</ConceptUI>
+    <ConceptName><String>Disease</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T012390</TermUI><String>Disease</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T012391</TermUI><String>Diseases</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D068877</DescriptorUI>
+  <DescriptorName><String>Imatinib Mesylate</String></DescriptorName>
+  <TreeNumberList><TreeNumber>D03.383.742.698.253.500</TreeNumber></TreeNumberList>
+  <PharmacologicalActionList>
+   <PharmacologicalAction><DescriptorReferredTo><DescriptorUI>D000970</DescriptorUI><DescriptorName><String>Antineoplastic Agents</String></DescriptorName></DescriptorReferredTo></PharmacologicalAction>
+  </PharmacologicalActionList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0373450</ConceptUI>
+    <ConceptName><String>Imatinib Mesylate</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T000001</TermUI><String>Imatinib Mesylate</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T000002</TermUI><String>Gleevec</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D003139</DescriptorUI>
+  <DescriptorName><String>Common Cold</String></DescriptorName>
+  <TreeNumberList><TreeNumber>C01.925.782.138</TreeNumber></TreeNumberList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0004857</ConceptUI>
+    <ConceptName><String>Common Cold</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T009101</TermUI><String>Common Cold</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T009102</TermUI><String>Cold</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D003080</DescriptorUI>
+  <DescriptorName><String>Cold Temperature</String></DescriptorName>
+  <TreeNumberList><TreeNumber>G01.358.500.249.500</TreeNumber></TreeNumberList>
+  <ConceptList>
+   <Concept PreferredConceptYN="Y">
+    <ConceptUI>M0004781</ConceptUI>
+    <ConceptName><String>Cold Temperature</String></ConceptName>
+    <TermList>
+     <Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T008981</TermUI><String>Cold Temperature</String></Term>
+     <Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T008982</TermUI><String>Cold</String></Term>
+    </TermList>
+   </Concept>
+  </ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D000163</DescriptorUI>
+  <DescriptorName><String>Acquired Immunodeficiency Syndrome</String></DescriptorName>
+  <TreeNumberList><TreeNumber>C01.925.782.815.616.400.040</TreeNumber><TreeNumber>C20.673.480.040</TreeNumber></TreeNumberList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M9000163</ConceptUI><ConceptName><String>Acquired Immunodeficiency Syndrome</String></ConceptName><TermList><Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T90001630</TermUI><String>Acquired Immunodeficiency Syndrome</String></Term><Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T90001631</TermUI><String>AIDS</String></Term></TermList></Concept></ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D006314</DescriptorUI>
+  <DescriptorName><String>Hearing Aids</String></DescriptorName>
+  <TreeNumberList><TreeNumber>E07.296.500</TreeNumber></TreeNumberList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M9006314</ConceptUI><ConceptName><String>Hearing Aids</String></ConceptName><TermList><Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T90063140</TermUI><String>Hearing Aids</String></Term><Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T90063141</TermUI><String>Hearing Aid</String></Term></TermList></Concept></ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D054198</DescriptorUI>
+  <DescriptorName><String>Precursor Cell Lymphoblastic Leukemia-Lymphoma</String></DescriptorName>
+  <TreeNumberList><TreeNumber>C04.557.337.428.511</TreeNumber><TreeNumber>C15.604.515.560.540</TreeNumber></TreeNumberList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M9054198</ConceptUI><ConceptName><String>Precursor Cell Lymphoblastic Leukemia-Lymphoma</String></ConceptName><TermList><Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T90541980</TermUI><String>Precursor Cell Lymphoblastic Leukemia-Lymphoma</String></Term><Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T90541981</TermUI><String>Acute Lymphoblastic Leukemia</String></Term><Term ConceptPreferredTermYN="N" RecordPreferredTermYN="N"><TermUI>T90541982</TermUI><String>ALL</String></Term></TermList></Concept></ConceptList>
+ </DescriptorRecord>
+ <DescriptorRecord DescriptorClass="1">
+  <DescriptorUI>D009765</DescriptorUI>
+  <DescriptorName><String>Obesity</String></DescriptorName>
+  <TreeNumberList><TreeNumber>C18.654.726.500</TreeNumber><TreeNumber>C23.888.144.699.500</TreeNumber></TreeNumberList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M0015034</ConceptUI><ConceptName><String>Obesity</String></ConceptName>
+   <TermList><Term ConceptPreferredTermYN="Y" RecordPreferredTermYN="Y"><TermUI>T028947</TermUI><String>Obesity</String></Term></TermList></Concept></ConceptList>
+ </DescriptorRecord>
+</DescriptorRecordSet>

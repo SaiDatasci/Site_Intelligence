@@ -1,0 +1,62 @@
+alias,canonical,country
+sevilla,seville,ES
+saragossa,zaragoza,ES
+la coruna,a coruna,ES
+coruna,a coruna,ES
+corunna,a coruna,ES
+donostia,san sebastian,ES
+donostia / san sebastian,san sebastian,ES
+donostia-san sebastian,san sebastian,ES
+san sebastian / donostia,san sebastian,ES
+iruna,pamplona,ES
+pamplona/iruna,pamplona,ES
+pamplona / iruna,pamplona,ES
+vitoria,vitoria-gasteiz,ES
+gasteiz,vitoria-gasteiz,ES
+bilbo,bilbao,ES
+alacant,alicante,ES
+gerona,girona,ES
+lerida,lleida,ES
+orense,ourense,ES
+palma,palma de mallorca,ES
+munchen,munich,DE
+muenchen,munich,DE
+koln,cologne,DE
+koeln,cologne,DE
+nurnberg,nuremberg,DE
+nuernberg,nuremberg,DE
+hannover,hanover,DE
+frankfurt am main,frankfurt,DE
+wien,vienna,AT
+praha,prague,CZ
+warszawa,warsaw,PL
+krakow,krakow,PL
+lisboa,lisbon,PT
+roma,rome,IT
+milano,milan,IT
+firenze,florence,IT
+napoli,naples,IT
+torino,turin,IT
+venezia,venice,IT
+genova,genoa,IT
+bruxelles,brussels,BE
+brussel,brussels,BE
+antwerpen,antwerp,BE
+anvers,antwerp,BE
+gent,ghent,BE
+leuven,leuven,BE
+louvain,leuven,BE
+kobenhavn,copenhagen,DK
+goteborg,gothenburg,SE
+athina,athens,GR
+bucuresti,bucharest,RO
+beograd,belgrade,RS
+moskva,moscow,RU
+kiev,kyiv,UA
+geneve,geneva,CH
+genf,geneva,CH
+zuerich,zurich,CH
+basle,basel,CH
+den haag,the hague,NL
+s-gravenhage,the hague,NL
+'s-gravenhage,the hague,NL

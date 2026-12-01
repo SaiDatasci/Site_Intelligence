@@ -1,0 +1,40 @@
+[project]
+name = "hakase-site-intelligence"
+version = "0.10.0"
+description = "Hakase Clinical — Site Intelligence: clinical-trial site ranking from ClinicalTrials.gov and CTIS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "numpy>=1.26",               # SMAA Monte Carlo (Step 8)
+    "fastapi>=0.110",            # HTTP API (Step 9)
+    "uvicorn[standard]>=0.29",   # ASGI server for `main.py serve`
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "httpx>=0.27",      # FastAPI TestClient
+]
+
+[project.scripts]
+site-intel = "site_intelligence.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["site_intelligence"]   # includes migrations/*.sql, data/*.csv, terminology/*.csv
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

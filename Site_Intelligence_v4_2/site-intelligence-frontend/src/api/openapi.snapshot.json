@@ -1,0 +1,3717 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Hakase Site Intelligence API",
+        "description": "Clinical-trial site ranking from ClinicalTrials.gov and EU CTIS (MeSH, SMAA). Authenticate with `X-API-Key` or `Authorization: Bearer <key>`.",
+        "version": "0.10.0"
+    },
+    "paths": {
+        "/health": {
+            "get": {
+                "tags": [
+                    "system"
+                ],
+                "summary": "Liveness and data version (no key needed)",
+                "operationId": "health_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HealthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/health": {
+            "get": {
+                "tags": [
+                    "system"
+                ],
+                "summary": "Liveness and data version (no key needed)",
+                "operationId": "health_v1_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HealthResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/meta": {
+            "get": {
+                "tags": [
+                    "system"
+                ],
+                "summary": "Data freshness per registry, store counts, MeSH version and attribution",
+                "operationId": "meta_v1_meta_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MetaResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/conditions/search": {
+            "get": {
+                "tags": [
+                    "conditions"
+                ],
+                "summary": "Indication typeahead: text \u2192 MeSH concepts (diseases by default)",
+                "operationId": "search_v1_conditions_search_get",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "minLength": 2,
+                            "maxLength": 200,
+                            "description": "What the user typed",
+                            "title": "Q"
+                        },
+                        "description": "What the user typed"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 50,
+                            "minimum": 1,
+                            "default": 10,
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "allCategories",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "description": "Also return non-disease concepts",
+                            "default": false,
+                            "title": "Allcategories"
+                        },
+                        "description": "Also return non-disease concepts"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConditionSearchResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/recommendations": {
+            "post": {
+                "tags": [
+                    "recommendations"
+                ],
+                "summary": "Rank candidate sites for an indication (SMAA); returns sites, their areas and a run ID",
+                "operationId": "recommend_v1_recommendations_post",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "Sites returned (default from config)",
+                            "title": "Limit"
+                        },
+                        "description": "Sites returned (default from config)"
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RecommendRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecommendResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/recommendations/{run_id}/map": {
+            "get": {
+                "tags": [
+                    "recommendations"
+                ],
+                "summary": "GeoJSON (RFC 7946) for a recommendation run: its sites and areas",
+                "operationId": "run_map_v1_recommendations__run_id__map_get",
+                "parameters": [
+                    {
+                        "name": "run_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Run Id"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MapFeatureCollection"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/areas": {
+            "post": {
+                "tags": [
+                    "recommendations"
+                ],
+                "summary": "City areas for an indication: activity, competition, sponsors (no ranking)",
+                "operationId": "areas_v1_areas_post",
+                "parameters": [
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "minimum": 1
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Limit"
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^(competition|activity|recruiting)$",
+                            "default": "competition",
+                            "title": "Sort"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RecommendRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AreaResult"
+                                    },
+                                    "title": "Response Areas V1 Areas Post"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/trials/{trial_ref}": {
+            "get": {
+                "tags": [
+                    "trials and sites"
+                ],
+                "summary": "Trial detail by trial UID (CTGOV:NCT\u2026), NCT number or EU CT number",
+                "operationId": "trial_v1_trials__trial_ref__get",
+                "parameters": [
+                    {
+                        "name": "trial_ref",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Trial Ref"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TrialDetailResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/sites/{site_id}": {
+            "get": {
+                "tags": [
+                    "trials and sites"
+                ],
+                "summary": "Canonical site profile: merged name variants and its trials (paginated)",
+                "operationId": "site_v1_sites__site_id__get",
+                "parameters": [
+                    {
+                        "name": "site_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "title": "Site Id"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0,
+                            "title": "Offset"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 200,
+                            "minimum": 1,
+                            "default": 25,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteProfile"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/epidemiology/{mesh_ui}": {
+            "get": {
+                "tags": [
+                    "epidemiology"
+                ],
+                "summary": "Localized disease burden for a MeSH descriptor, grouped by data source",
+                "operationId": "prevalence_v1_epidemiology__mesh_ui__get",
+                "parameters": [
+                    {
+                        "name": "mesh_ui",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[DCQ]\\d{6}$",
+                            "description": "MeSH descriptor UI, e.g. D000544",
+                            "title": "Mesh Ui"
+                        },
+                        "description": "MeSH descriptor UI, e.g. D000544"
+                    },
+                    {
+                        "name": "countries",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "ISO alpha-2, repeatable; omit for every country the staged sources cover",
+                            "title": "Countries"
+                        },
+                        "description": "ISO alpha-2, repeatable; omit for every country the staged sources cover"
+                    },
+                    {
+                        "name": "year",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "integer",
+                                    "maximum": 2100,
+                                    "minimum": 1900
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "Omit for the latest staged year per country",
+                            "title": "Year"
+                        },
+                        "description": "Omit for the latest staged year per country"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PrevalenceResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/admin/site-review": {
+            "get": {
+                "tags": [
+                    "admin"
+                ],
+                "summary": "Site pairs awaiting a merge decision, most trial links first",
+                "operationId": "site_review_v1_admin_site_review_get",
+                "parameters": [
+                    {
+                        "name": "country",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 2
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "Country"
+                        }
+                    },
+                    {
+                        "name": "city",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "description": "City key, e.g. \"ES|barcelona\"",
+                            "title": "City"
+                        },
+                        "description": "City key, e.g. \"ES|barcelona\""
+                    },
+                    {
+                        "name": "minLinks",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "default": 0,
+                            "title": "Minlinks"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 500,
+                            "minimum": 1,
+                            "default": 50,
+                            "title": "Limit"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ReviewQueueResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/admin/site-decisions": {
+            "post": {
+                "tags": [
+                    "admin"
+                ],
+                "summary": "Approve (merge) or reject a site pair; stored by name and applied immediately",
+                "operationId": "site_decision_v1_admin_site_decisions_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SiteDecisionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SiteDecisionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Missing or invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Admin key required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Invalid request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "MeSH index not available",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ApiGeoPoint": {
+                "properties": {
+                    "lat": {
+                        "type": "number",
+                        "maximum": 90.0,
+                        "minimum": -90.0,
+                        "title": "Lat"
+                    },
+                    "lon": {
+                        "type": "number",
+                        "maximum": 180.0,
+                        "minimum": -180.0,
+                        "title": "Lon"
+                    },
+                    "precision": {
+                        "$ref": "#/components/schemas/GeoPrecision"
+                    },
+                    "source": {
+                        "type": "string",
+                        "title": "Source"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "lat",
+                    "lon",
+                    "precision",
+                    "source"
+                ],
+                "title": "ApiGeoPoint"
+            },
+            "ApiPartialDate": {
+                "properties": {
+                    "value": {
+                        "type": "string",
+                        "title": "Value"
+                    },
+                    "precision": {
+                        "$ref": "#/components/schemas/DatePrecision"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "value",
+                    "precision"
+                ],
+                "title": "ApiPartialDate",
+                "description": "A date shown at its real precision, e.g. \"2021-03\" (MONTH)."
+            },
+            "ApiTimeWindow-Input": {
+                "properties": {
+                    "anchorDate": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Anchordate",
+                        "description": "Defaults to today (UTC)"
+                    },
+                    "basis": {
+                        "$ref": "#/components/schemas/TimeBasis",
+                        "default": "START_DATE"
+                    },
+                    "mode": {
+                        "$ref": "#/components/schemas/TimeWindowMode",
+                        "default": "HARD"
+                    },
+                    "lengthYears": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 50.0,
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Lengthyears",
+                        "default": 5.0
+                    },
+                    "halfLifeYears": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 50.0,
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Halflifeyears"
+                    },
+                    "undatedPolicy": {
+                        "$ref": "#/components/schemas/UndatedPolicy",
+                        "default": "EXCLUDE"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "title": "ApiTimeWindow"
+            },
+            "ApiTimeWindow-Output": {
+                "properties": {
+                    "anchorDate": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Anchordate",
+                        "description": "Defaults to today (UTC)"
+                    },
+                    "basis": {
+                        "$ref": "#/components/schemas/TimeBasis",
+                        "default": "START_DATE"
+                    },
+                    "mode": {
+                        "$ref": "#/components/schemas/TimeWindowMode",
+                        "default": "HARD"
+                    },
+                    "lengthYears": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 50.0,
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Lengthyears",
+                        "default": 5.0
+                    },
+                    "halfLifeYears": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 50.0,
+                                "exclusiveMinimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Halflifeyears"
+                    },
+                    "undatedPolicy": {
+                        "$ref": "#/components/schemas/UndatedPolicy",
+                        "default": "EXCLUDE"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "anchorDate",
+                    "basis",
+                    "mode",
+                    "lengthYears",
+                    "halfLifeYears",
+                    "undatedPolicy"
+                ],
+                "title": "ApiTimeWindow"
+            },
+            "AreaResult": {
+                "properties": {
+                    "cityKey": {
+                        "type": "string",
+                        "title": "Citykey"
+                    },
+                    "cityName": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Cityname",
+                        "description": "None for 'city not specified'"
+                    },
+                    "countryIso": {
+                        "type": "string",
+                        "title": "Countryiso"
+                    },
+                    "centroid": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiGeoPoint"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "summary": {
+                        "$ref": "#/components/schemas/AreaSummary"
+                    },
+                    "evidence": {
+                        "items": {
+                            "$ref": "#/components/schemas/TrialRef"
+                        },
+                        "type": "array",
+                        "title": "Evidence"
+                    },
+                    "evidenceTotal": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Evidencetotal"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "cityKey",
+                    "cityName",
+                    "countryIso",
+                    "centroid",
+                    "summary",
+                    "evidence",
+                    "evidenceTotal"
+                ],
+                "title": "AreaResult"
+            },
+            "AreaSummary": {
+                "properties": {
+                    "distinctTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Distincttrials"
+                    },
+                    "recruitingTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Recruitingtrials"
+                    },
+                    "competingTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Competingtrials",
+                        "description": "Recruiting, same or narrower MeSH descriptor"
+                    },
+                    "competingRelatedTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Competingrelatedtrials",
+                        "description": "Recruiting, same parent descriptor"
+                    },
+                    "sponsors": {
+                        "items": {
+                            "$ref": "#/components/schemas/SponsorCount"
+                        },
+                        "type": "array",
+                        "title": "Sponsors"
+                    },
+                    "phaseDistribution": {
+                        "additionalProperties": {
+                            "type": "integer"
+                        },
+                        "propertyNames": {
+                            "$ref": "#/components/schemas/CanonicalPhase"
+                        },
+                        "type": "object",
+                        "title": "Phasedistribution"
+                    },
+                    "namedSiteCount": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Namedsitecount"
+                    },
+                    "maskedLocationCount": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Maskedlocationcount"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "distinctTrials",
+                    "recruitingTrials",
+                    "competingTrials",
+                    "competingRelatedTrials",
+                    "sponsors",
+                    "phaseDistribution",
+                    "namedSiteCount",
+                    "maskedLocationCount"
+                ],
+                "title": "AreaSummary",
+                "description": "City-level metrics: every count is distinct canonical trials, never location rows."
+            },
+            "CanonicalPhase": {
+                "type": "string",
+                "enum": [
+                    "EARLY_PHASE1",
+                    "PHASE1",
+                    "PHASE2",
+                    "PHASE3",
+                    "PHASE4",
+                    "NOT_APPLICABLE",
+                    "UNKNOWN"
+                ],
+                "title": "CanonicalPhase"
+            },
+            "ClassSource": {
+                "type": "string",
+                "enum": [
+                    "REGISTRY",
+                    "ALIAS_TABLE",
+                    "INFERRED",
+                    "UNKNOWN"
+                ],
+                "title": "ClassSource",
+                "description": "How a sponsor class was obtained \u2014 inferred values are flagged in the UI."
+            },
+            "ConditionOption": {
+                "properties": {
+                    "meshUi": {
+                        "type": "string",
+                        "title": "Meshui"
+                    },
+                    "label": {
+                        "type": "string",
+                        "title": "Label"
+                    },
+                    "treeNumbers": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Treenumbers"
+                    },
+                    "supplemental": {
+                        "type": "boolean",
+                        "title": "Supplemental",
+                        "description": "MeSH supplementary concept (e.g. a rare disease)"
+                    },
+                    "matchTier": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/MeshMatchTier"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Set when the whole query matched this term"
+                    },
+                    "storedTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Storedtrials",
+                        "description": "Raw tag count: canonical trials coded with THIS descriptor, any tier"
+                    },
+                    "matchingTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Matchingtrials",
+                        "description": "Canonical trials a search for this concept returns"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "meshUi",
+                    "label",
+                    "treeNumbers",
+                    "supplemental",
+                    "matchTier",
+                    "storedTrials",
+                    "matchingTrials"
+                ],
+                "title": "ConditionOption"
+            },
+            "ConditionOut": {
+                "properties": {
+                    "rawText": {
+                        "type": "string",
+                        "title": "Rawtext"
+                    },
+                    "matchTier": {
+                        "$ref": "#/components/schemas/MeshMatchTier"
+                    },
+                    "meshUi": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Meshui"
+                    },
+                    "meshLabel": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Meshlabel"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "rawText",
+                    "matchTier",
+                    "meshUi",
+                    "meshLabel"
+                ],
+                "title": "ConditionOut"
+            },
+            "ConditionSearchResponse": {
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "title": "Query"
+                    },
+                    "meshVersion": {
+                        "type": "string",
+                        "title": "Meshversion"
+                    },
+                    "options": {
+                        "items": {
+                            "$ref": "#/components/schemas/ConditionOption"
+                        },
+                        "type": "array",
+                        "title": "Options"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "query",
+                    "meshVersion",
+                    "options"
+                ],
+                "title": "ConditionSearchResponse"
+            },
+            "ConfidenceLevel": {
+                "type": "string",
+                "enum": [
+                    "HIGH",
+                    "MEDIUM",
+                    "LOW"
+                ],
+                "title": "ConfidenceLevel"
+            },
+            "CountryStatusOut": {
+                "properties": {
+                    "countryIso": {
+                        "type": "string",
+                        "title": "Countryiso"
+                    },
+                    "recruitingNow": {
+                        "$ref": "#/components/schemas/RecruitingNow"
+                    },
+                    "lifecycle": {
+                        "$ref": "#/components/schemas/Lifecycle"
+                    },
+                    "statusRaw": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Statusraw"
+                    },
+                    "plannedParticipants": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Plannedparticipants"
+                    },
+                    "siteCount": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Sitecount"
+                    },
+                    "recruitmentStart": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiPartialDate"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "recruitmentEnd": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiPartialDate"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "countryIso",
+                    "recruitingNow",
+                    "lifecycle",
+                    "statusRaw",
+                    "plannedParticipants",
+                    "siteCount",
+                    "recruitmentStart",
+                    "recruitmentEnd"
+                ],
+                "title": "CountryStatusOut"
+            },
+            "CriterionDirection": {
+                "type": "string",
+                "enum": [
+                    "HIGHER_IS_BETTER",
+                    "LOWER_IS_BETTER"
+                ],
+                "title": "CriterionDirection"
+            },
+            "CriterionId": {
+                "type": "string",
+                "enum": [
+                    "C1_ALIGNMENT",
+                    "C2_VOLUME",
+                    "C3_COMPLETION",
+                    "C4_CITY_COMPETITION",
+                    "C5_SITE_LOAD",
+                    "C6_SELECTION_MODEL"
+                ],
+                "title": "CriterionId"
+            },
+            "CriterionValue": {
+                "properties": {
+                    "criterionId": {
+                        "$ref": "#/components/schemas/CriterionId"
+                    },
+                    "direction": {
+                        "$ref": "#/components/schemas/CriterionDirection"
+                    },
+                    "value": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 1.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Value",
+                        "description": "Normalised value (percentile)"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/ValueStatus"
+                    },
+                    "intervalLow": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 1.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Intervallow"
+                    },
+                    "intervalHigh": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 1.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Intervalhigh"
+                    },
+                    "rawValue": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Rawvalue"
+                    },
+                    "rawUnit": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Rawunit",
+                        "description": "e.g. \"trials\", \"completion probability\""
+                    },
+                    "explanation": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Explanation"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "criterionId",
+                    "direction",
+                    "value",
+                    "status",
+                    "intervalLow",
+                    "intervalHigh",
+                    "rawValue",
+                    "rawUnit",
+                    "explanation"
+                ],
+                "title": "CriterionValue"
+            },
+            "DatePrecision": {
+                "type": "string",
+                "enum": [
+                    "DAY",
+                    "MONTH",
+                    "YEAR"
+                ],
+                "title": "DatePrecision"
+            },
+            "EndReason": {
+                "type": "string",
+                "enum": [
+                    "COMPLETED",
+                    "TERMINATED_EARLY",
+                    "WITHDRAWN",
+                    "NOT_APPLICABLE",
+                    "UNKNOWN"
+                ],
+                "title": "EndReason"
+            },
+            "EnrollmentType": {
+                "type": "string",
+                "enum": [
+                    "ACTUAL",
+                    "PLANNED",
+                    "UNKNOWN"
+                ],
+                "title": "EnrollmentType"
+            },
+            "ErrorResponse": {
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "title": "Code"
+                    },
+                    "message": {
+                        "type": "string",
+                        "title": "Message"
+                    },
+                    "details": {
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "type": "object",
+                        "title": "Details"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "code",
+                    "message",
+                    "details"
+                ],
+                "title": "ErrorResponse"
+            },
+            "GeoJsonPoint": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "const": "Point",
+                        "title": "Type",
+                        "default": "Point"
+                    },
+                    "coordinates": {
+                        "prefixItems": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "number"
+                            }
+                        ],
+                        "type": "array",
+                        "maxItems": 2,
+                        "minItems": 2,
+                        "title": "Coordinates",
+                        "description": "[longitude, latitude] per RFC 7946"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "type",
+                    "coordinates"
+                ],
+                "title": "GeoJsonPoint"
+            },
+            "GeoPrecision": {
+                "type": "string",
+                "enum": [
+                    "SITE",
+                    "CITY",
+                    "COUNTRY"
+                ],
+                "title": "GeoPrecision"
+            },
+            "HardConstraintStatus": {
+                "type": "string",
+                "enum": [
+                    "PASS",
+                    "UNVERIFIED"
+                ],
+                "title": "HardConstraintStatus"
+            },
+            "HealthResponse": {
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "const": "ok",
+                        "title": "Status",
+                        "default": "ok"
+                    },
+                    "engineVersion": {
+                        "type": "string",
+                        "title": "Engineversion"
+                    },
+                    "schemaVersion": {
+                        "type": "integer",
+                        "title": "Schemaversion"
+                    },
+                    "dataVersion": {
+                        "type": "string",
+                        "title": "Dataversion"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "status",
+                    "engineVersion",
+                    "schemaVersion",
+                    "dataVersion"
+                ],
+                "title": "HealthResponse"
+            },
+            "InvestigatorOut": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/InvestigatorRole"
+                    },
+                    "affiliation": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Affiliation"
+                    },
+                    "siteId": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Siteid"
+                    },
+                    "orcid": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Orcid"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name",
+                    "role",
+                    "affiliation",
+                    "siteId",
+                    "orcid"
+                ],
+                "title": "InvestigatorOut",
+                "description": "Public investigator view. Contact details are personal data and are deliberately\nabsent from this contract; exposing them needs an approved lawful basis and a\nseparate, access-controlled contract."
+            },
+            "InvestigatorRole": {
+                "type": "string",
+                "enum": [
+                    "PRINCIPAL_INVESTIGATOR",
+                    "SUB_INVESTIGATOR",
+                    "STUDY_DIRECTOR",
+                    "STUDY_CHAIR",
+                    "STUDY_CONTACT",
+                    "OTHER",
+                    "UNKNOWN"
+                ],
+                "title": "InvestigatorRole"
+            },
+            "Lifecycle": {
+                "type": "string",
+                "enum": [
+                    "PLANNED",
+                    "ONGOING",
+                    "HALTED",
+                    "ENDED",
+                    "UNKNOWN"
+                ],
+                "title": "Lifecycle"
+            },
+            "LinkedRegistration": {
+                "properties": {
+                    "idType": {
+                        "type": "string",
+                        "title": "Idtype",
+                        "description": "CTGOV / CTIS / NCT / EU_CT / EUDRACT / OTHER"
+                    },
+                    "registryId": {
+                        "type": "string",
+                        "title": "Registryid"
+                    },
+                    "url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Url"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "idType",
+                    "registryId",
+                    "url"
+                ],
+                "title": "LinkedRegistration",
+                "description": "Another registration of the same trial (e.g. the NCT record of a CTIS trial)."
+            },
+            "LocationSummary": {
+                "properties": {
+                    "named": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Named"
+                    },
+                    "masked": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Masked"
+                    },
+                    "countryOnly": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Countryonly"
+                    },
+                    "unplaceable": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Unplaceable"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "named",
+                    "masked",
+                    "countryOnly",
+                    "unplaceable"
+                ],
+                "title": "LocationSummary"
+            },
+            "MapFeature": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "const": "Feature",
+                        "title": "Type",
+                        "default": "Feature"
+                    },
+                    "id": {
+                        "type": "string",
+                        "title": "Id"
+                    },
+                    "geometry": {
+                        "$ref": "#/components/schemas/GeoJsonPoint"
+                    },
+                    "properties": {
+                        "$ref": "#/components/schemas/MapFeatureProperties"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "type",
+                    "id",
+                    "geometry",
+                    "properties"
+                ],
+                "title": "MapFeature"
+            },
+            "MapFeatureCollection": {
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "const": "FeatureCollection",
+                        "title": "Type",
+                        "default": "FeatureCollection"
+                    },
+                    "runId": {
+                        "type": "string",
+                        "title": "Runid",
+                        "description": "Foreign member linking the map to its recommendation run"
+                    },
+                    "features": {
+                        "items": {
+                            "$ref": "#/components/schemas/MapFeature"
+                        },
+                        "type": "array",
+                        "title": "Features"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "type",
+                    "runId",
+                    "features"
+                ],
+                "title": "MapFeatureCollection"
+            },
+            "MapFeatureProperties": {
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "site",
+                            "area"
+                        ],
+                        "title": "Kind"
+                    },
+                    "refId": {
+                        "type": "string",
+                        "title": "Refid",
+                        "description": "site_id for sites, city_key for areas"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "countryIso": {
+                        "type": "string",
+                        "title": "Countryiso"
+                    },
+                    "precision": {
+                        "$ref": "#/components/schemas/GeoPrecision"
+                    },
+                    "topKAcceptability": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 1.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Topkacceptability"
+                    },
+                    "distinctTrials": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Distincttrials"
+                    },
+                    "recruitingTrials": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Recruitingtrials"
+                    },
+                    "maskedLocationCount": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Maskedlocationcount"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "kind",
+                    "refId",
+                    "name",
+                    "countryIso",
+                    "precision",
+                    "topKAcceptability",
+                    "distinctTrials",
+                    "recruitingTrials",
+                    "maskedLocationCount"
+                ],
+                "title": "MapFeatureProperties"
+            },
+            "MeshMatchTier": {
+                "type": "string",
+                "enum": [
+                    "CTGOV_DERIVED",
+                    "EXACT_TERM",
+                    "ENTRY_TERM",
+                    "ABBREVIATION",
+                    "TOKEN_MATCH",
+                    "BRANCH_ONLY",
+                    "NON_DISEASE",
+                    "UNMAPPED"
+                ],
+                "title": "MeshMatchTier"
+            },
+            "MetaResponse": {
+                "properties": {
+                    "engineVersion": {
+                        "type": "string",
+                        "title": "Engineversion"
+                    },
+                    "dataVersion": {
+                        "type": "string",
+                        "title": "Dataversion"
+                    },
+                    "meshVersion": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Meshversion"
+                    },
+                    "meshAttribution": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Meshattribution"
+                    },
+                    "registries": {
+                        "items": {
+                            "$ref": "#/components/schemas/RegistryFreshness"
+                        },
+                        "type": "array",
+                        "title": "Registries"
+                    },
+                    "counts": {
+                        "$ref": "#/components/schemas/StoreCounts"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "engineVersion",
+                    "dataVersion",
+                    "meshVersion",
+                    "meshAttribution",
+                    "registries",
+                    "counts"
+                ],
+                "title": "MetaResponse"
+            },
+            "MissingFieldOut": {
+                "properties": {
+                    "field": {
+                        "type": "string",
+                        "title": "Field"
+                    },
+                    "reason": {
+                        "$ref": "#/components/schemas/MissingReason"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "field",
+                    "reason"
+                ],
+                "title": "MissingFieldOut"
+            },
+            "MissingReason": {
+                "type": "string",
+                "enum": [
+                    "NOT_REPORTED",
+                    "NOT_NOTIFIED",
+                    "PUBLICATION_DEFERRED",
+                    "NOT_PROVIDED_BY_REGISTRY",
+                    "PARSE_FAILED",
+                    "UNMAPPED"
+                ],
+                "title": "MissingReason",
+                "description": "Why a value is absent. A missing value is a state, never a zero."
+            },
+            "PrevalenceCountry": {
+                "properties": {
+                    "countryIso": {
+                        "type": "string",
+                        "title": "Countryiso"
+                    },
+                    "year": {
+                        "type": "integer",
+                        "title": "Year"
+                    },
+                    "metric": {
+                        "type": "string",
+                        "title": "Metric",
+                        "description": "PERCENT | RATE_PER_100K | NUMBER"
+                    },
+                    "value": {
+                        "type": "number",
+                        "title": "Value"
+                    },
+                    "prevalencePct": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Prevalencepct",
+                        "description": "Convenience column the choropleth shades; None when the source's metric is not a percentage"
+                    },
+                    "lowerBound": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Lowerbound"
+                    },
+                    "upperBound": {
+                        "anyOf": [
+                            {
+                                "type": "number"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Upperbound"
+                    },
+                    "sex": {
+                        "type": "string",
+                        "title": "Sex",
+                        "default": "BOTH"
+                    },
+                    "ageGroup": {
+                        "type": "string",
+                        "title": "Agegroup",
+                        "default": "ALL_AGES"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "countryIso",
+                    "year",
+                    "metric",
+                    "value",
+                    "prevalencePct",
+                    "lowerBound",
+                    "upperBound",
+                    "sex",
+                    "ageGroup"
+                ],
+                "title": "PrevalenceCountry",
+                "description": "One country's figure from one source. Bounds are carried through deliberately."
+            },
+            "PrevalenceResponse": {
+                "properties": {
+                    "meshUi": {
+                        "type": "string",
+                        "title": "Meshui"
+                    },
+                    "requestedCountries": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Requestedcountries"
+                    },
+                    "blocks": {
+                        "items": {
+                            "$ref": "#/components/schemas/PrevalenceSourceBlock"
+                        },
+                        "type": "array",
+                        "title": "Blocks"
+                    },
+                    "notes": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Notes"
+                    },
+                    "dataVersion": {
+                        "type": "string",
+                        "title": "Dataversion"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "meshUi",
+                    "requestedCountries",
+                    "blocks",
+                    "notes",
+                    "dataVersion"
+                ],
+                "title": "PrevalenceResponse",
+                "description": "GET /v1/epidemiology/{mesh_ui}.\n\n``blocks`` empty with a note is the correct, expected answer for an indication with no\nreviewed cause mapping \u2014 it means \"unknown\", never zero, and the UI must say so."
+            },
+            "PrevalenceSourceBlock": {
+                "properties": {
+                    "source": {
+                        "$ref": "#/components/schemas/PrevalenceSourceOut"
+                    },
+                    "causeCode": {
+                        "type": "string",
+                        "title": "Causecode"
+                    },
+                    "icd11Code": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Icd11Code"
+                    },
+                    "matchTier": {
+                        "type": "string",
+                        "title": "Matchtier",
+                        "description": "EXACT | BROADER | NARROWER | MANUAL \u2014 a BROADER or NARROWER mapping is not a like-for-like estimate"
+                    },
+                    "countries": {
+                        "items": {
+                            "$ref": "#/components/schemas/PrevalenceCountry"
+                        },
+                        "type": "array",
+                        "title": "Countries"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "source",
+                    "causeCode",
+                    "icd11Code",
+                    "matchTier",
+                    "countries"
+                ],
+                "title": "PrevalenceSourceBlock",
+                "description": "Estimates from one source, with the crosswalk that produced them."
+            },
+            "PrevalenceSourceOut": {
+                "properties": {
+                    "sourceId": {
+                        "type": "string",
+                        "title": "Sourceid"
+                    },
+                    "sourceName": {
+                        "type": "string",
+                        "title": "Sourcename"
+                    },
+                    "releaseVintage": {
+                        "type": "string",
+                        "title": "Releasevintage"
+                    },
+                    "licence": {
+                        "type": "string",
+                        "title": "Licence",
+                        "description": "Recorded, not assumed: IHME GBD is non-commercial-only"
+                    },
+                    "sourceUrl": {
+                        "type": "string",
+                        "title": "Sourceurl"
+                    },
+                    "retrievedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Retrievedat"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "sourceId",
+                    "sourceName",
+                    "releaseVintage",
+                    "licence",
+                    "sourceUrl",
+                    "retrievedAt"
+                ],
+                "title": "PrevalenceSourceOut"
+            },
+            "RecommendRequest": {
+                "properties": {
+                    "conditionText": {
+                        "type": "string",
+                        "maxLength": 300,
+                        "minLength": 1,
+                        "title": "Conditiontext"
+                    },
+                    "meshUis": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "maxItems": 20,
+                        "title": "Meshuis"
+                    },
+                    "phases": {
+                        "items": {
+                            "$ref": "#/components/schemas/CanonicalPhase"
+                        },
+                        "type": "array",
+                        "title": "Phases"
+                    },
+                    "countries": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "maxItems": 60,
+                        "title": "Countries"
+                    },
+                    "shortlistSize": {
+                        "type": "integer",
+                        "maximum": 100.0,
+                        "minimum": 1.0,
+                        "title": "Shortlistsize",
+                        "description": "K for top-K acceptability \u2014 chosen by the user, never by the system"
+                    },
+                    "timeWindow": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiTimeWindow-Input"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "weightConstraints": {
+                        "items": {
+                            "$ref": "#/components/schemas/WeightConstraint"
+                        },
+                        "type": "array",
+                        "maxItems": 30,
+                        "title": "Weightconstraints"
+                    },
+                    "includeUnverified": {
+                        "type": "boolean",
+                        "title": "Includeunverified",
+                        "default": true
+                    },
+                    "evidenceLimit": {
+                        "type": "integer",
+                        "maximum": 100.0,
+                        "minimum": 1.0,
+                        "title": "Evidencelimit",
+                        "description": "Max evidence items per site/area",
+                        "default": 20
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "conditionText",
+                    "shortlistSize"
+                ],
+                "title": "RecommendRequest"
+            },
+            "RecommendResponse": {
+                "properties": {
+                    "run": {
+                        "$ref": "#/components/schemas/RunMetadata"
+                    },
+                    "sites": {
+                        "items": {
+                            "$ref": "#/components/schemas/SiteResult"
+                        },
+                        "type": "array",
+                        "title": "Sites"
+                    },
+                    "unverifiedSites": {
+                        "items": {
+                            "$ref": "#/components/schemas/SiteResult"
+                        },
+                        "type": "array",
+                        "title": "Unverifiedsites"
+                    },
+                    "areas": {
+                        "items": {
+                            "$ref": "#/components/schemas/AreaResult"
+                        },
+                        "type": "array",
+                        "title": "Areas"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "run",
+                    "sites",
+                    "unverifiedSites",
+                    "areas"
+                ],
+                "title": "RecommendResponse"
+            },
+            "RecruitingNow": {
+                "type": "string",
+                "enum": [
+                    "YES",
+                    "NO",
+                    "UNKNOWN"
+                ],
+                "title": "RecruitingNow"
+            },
+            "RecruitmentStatus": {
+                "type": "string",
+                "enum": [
+                    "NOT_YET_STARTED",
+                    "ONGOING",
+                    "COMPLETED",
+                    "TERMINATED",
+                    "WITHDRAWN",
+                    "UNKNOWN"
+                ],
+                "title": "RecruitmentStatus",
+                "description": "Operations-facing recruitment state, derived from (lifecycle, end_reason).\n\nA two-value Completed/Ongoing field was requested. It is not implementable without\nlying about a quarter of the corpus: in this database 646 of 2,564 trials (25.2%) are\nneither (PLANNED 187, UNKNOWN 245, TERMINATED_EARLY 147, WITHDRAWN 60, HALTED 7).\nSix states keep the crosswalk total and reversible; ``is_ongoing`` gives the binary\nreading where a caller genuinely needs one."
+            },
+            "Registry": {
+                "type": "string",
+                "enum": [
+                    "CTGOV",
+                    "CTIS"
+                ],
+                "title": "Registry",
+                "description": "Registry of record. The acquisition channel is stored in provenance, never here."
+            },
+            "RegistryFreshness": {
+                "properties": {
+                    "registry": {
+                        "$ref": "#/components/schemas/Registry"
+                    },
+                    "trials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Trials"
+                    },
+                    "lastSuccessfulRun": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Lastsuccessfulrun"
+                    },
+                    "watermark": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Watermark"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "registry",
+                    "trials",
+                    "lastSuccessfulRun",
+                    "watermark"
+                ],
+                "title": "RegistryFreshness"
+            },
+            "ReviewPair": {
+                "properties": {
+                    "cityKey": {
+                        "type": "string",
+                        "title": "Citykey"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "title": "Reason"
+                    },
+                    "sharedWords": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Sharedwords"
+                    },
+                    "siteA": {
+                        "$ref": "#/components/schemas/SiteVariant"
+                    },
+                    "siteB": {
+                        "$ref": "#/components/schemas/SiteVariant"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "cityKey",
+                    "reason",
+                    "sharedWords",
+                    "siteA",
+                    "siteB"
+                ],
+                "title": "ReviewPair"
+            },
+            "ReviewQueueResponse": {
+                "properties": {
+                    "total": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Total"
+                    },
+                    "pairs": {
+                        "items": {
+                            "$ref": "#/components/schemas/ReviewPair"
+                        },
+                        "type": "array",
+                        "title": "Pairs"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "total",
+                    "pairs"
+                ],
+                "title": "ReviewQueueResponse"
+            },
+            "RunMetadata": {
+                "properties": {
+                    "runId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "title": "Runid"
+                    },
+                    "generatedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Generatedat"
+                    },
+                    "engineVersion": {
+                        "type": "string",
+                        "title": "Engineversion"
+                    },
+                    "registries": {
+                        "items": {
+                            "$ref": "#/components/schemas/Registry"
+                        },
+                        "type": "array",
+                        "title": "Registries"
+                    },
+                    "timeWindow": {
+                        "$ref": "#/components/schemas/ApiTimeWindow-Output"
+                    },
+                    "timeWindowDescription": {
+                        "type": "string",
+                        "title": "Timewindowdescription"
+                    },
+                    "criteriaEnabled": {
+                        "items": {
+                            "$ref": "#/components/schemas/CriterionId"
+                        },
+                        "type": "array",
+                        "title": "Criteriaenabled"
+                    },
+                    "weightConstraints": {
+                        "items": {
+                            "$ref": "#/components/schemas/WeightConstraint"
+                        },
+                        "type": "array",
+                        "title": "Weightconstraints"
+                    },
+                    "smaaDraws": {
+                        "type": "integer",
+                        "minimum": 1.0,
+                        "title": "Smaadraws"
+                    },
+                    "smaaSeed": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Smaaseed"
+                    },
+                    "meshVersion": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Meshversion"
+                    },
+                    "dataSnapshotAt": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Datasnapshotat"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "runId",
+                    "generatedAt",
+                    "engineVersion",
+                    "registries",
+                    "timeWindow",
+                    "timeWindowDescription",
+                    "criteriaEnabled",
+                    "weightConstraints",
+                    "smaaDraws",
+                    "smaaSeed",
+                    "meshVersion",
+                    "dataSnapshotAt"
+                ],
+                "title": "RunMetadata"
+            },
+            "SiteDecisionRequest": {
+                "properties": {
+                    "siteA": {
+                        "type": "string",
+                        "title": "Sitea"
+                    },
+                    "siteB": {
+                        "type": "string",
+                        "title": "Siteb"
+                    },
+                    "decision": {
+                        "type": "string",
+                        "enum": [
+                            "APPROVE",
+                            "REJECT"
+                        ],
+                        "title": "Decision"
+                    },
+                    "note": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 500
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Note"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "siteA",
+                    "siteB",
+                    "decision"
+                ],
+                "title": "SiteDecisionRequest"
+            },
+            "SiteDecisionResponse": {
+                "properties": {
+                    "siteA": {
+                        "type": "string",
+                        "title": "Sitea"
+                    },
+                    "siteB": {
+                        "type": "string",
+                        "title": "Siteb"
+                    },
+                    "decision": {
+                        "type": "string",
+                        "enum": [
+                            "APPROVE",
+                            "REJECT"
+                        ],
+                        "title": "Decision"
+                    },
+                    "merged": {
+                        "type": "boolean",
+                        "title": "Merged"
+                    },
+                    "canonicalSiteId": {
+                        "type": "string",
+                        "title": "Canonicalsiteid"
+                    },
+                    "canonicalSites": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Canonicalsites"
+                    },
+                    "pairsToReview": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Pairstoreview"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "siteA",
+                    "siteB",
+                    "decision",
+                    "merged",
+                    "canonicalSiteId",
+                    "canonicalSites",
+                    "pairsToReview"
+                ],
+                "title": "SiteDecisionResponse"
+            },
+            "SiteProfile": {
+                "properties": {
+                    "siteId": {
+                        "type": "string",
+                        "title": "Siteid",
+                        "description": "Canonical site ID"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "city": {
+                        "type": "string",
+                        "title": "City"
+                    },
+                    "countryIso": {
+                        "type": "string",
+                        "title": "Countryiso"
+                    },
+                    "geo": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiGeoPoint"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "variants": {
+                        "items": {
+                            "$ref": "#/components/schemas/SiteVariant"
+                        },
+                        "type": "array",
+                        "title": "Variants",
+                        "description": "Registry name variants merged into this site"
+                    },
+                    "registries": {
+                        "items": {
+                            "$ref": "#/components/schemas/Registry"
+                        },
+                        "type": "array",
+                        "title": "Registries"
+                    },
+                    "trialsTotal": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Trialstotal"
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Offset"
+                    },
+                    "trials": {
+                        "items": {
+                            "$ref": "#/components/schemas/TrialRef"
+                        },
+                        "type": "array",
+                        "title": "Trials"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "siteId",
+                    "name",
+                    "city",
+                    "countryIso",
+                    "geo",
+                    "variants",
+                    "registries",
+                    "trialsTotal",
+                    "offset",
+                    "trials"
+                ],
+                "title": "SiteProfile"
+            },
+            "SiteResult": {
+                "properties": {
+                    "siteId": {
+                        "type": "string",
+                        "title": "Siteid"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "city": {
+                        "type": "string",
+                        "title": "City"
+                    },
+                    "countryIso": {
+                        "type": "string",
+                        "title": "Countryiso"
+                    },
+                    "geo": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiGeoPoint"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "hardConstraintStatus": {
+                        "$ref": "#/components/schemas/HardConstraintStatus"
+                    },
+                    "unverifiedConstraints": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Unverifiedconstraints"
+                    },
+                    "criteria": {
+                        "items": {
+                            "$ref": "#/components/schemas/CriterionValue"
+                        },
+                        "type": "array",
+                        "title": "Criteria"
+                    },
+                    "smaa": {
+                        "$ref": "#/components/schemas/SmaaSummary"
+                    },
+                    "confidence": {
+                        "$ref": "#/components/schemas/ConfidenceLevel"
+                    },
+                    "flags": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Flags"
+                    },
+                    "evidence": {
+                        "items": {
+                            "$ref": "#/components/schemas/TrialRef"
+                        },
+                        "type": "array",
+                        "title": "Evidence"
+                    },
+                    "evidenceTotal": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Evidencetotal"
+                    },
+                    "indicationTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Indicationtrials",
+                        "default": 0
+                    },
+                    "generalVolume": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Generalvolume",
+                        "default": 0
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "siteId",
+                    "name",
+                    "city",
+                    "countryIso",
+                    "geo",
+                    "hardConstraintStatus",
+                    "unverifiedConstraints",
+                    "criteria",
+                    "smaa",
+                    "confidence",
+                    "flags",
+                    "evidence",
+                    "evidenceTotal",
+                    "indicationTrials",
+                    "generalVolume"
+                ],
+                "title": "SiteResult"
+            },
+            "SiteVariant": {
+                "properties": {
+                    "siteId": {
+                        "type": "string",
+                        "title": "Siteid"
+                    },
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "resolution": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Resolution",
+                        "description": "SELF \u00b7 AUTO_NAME \u00b7 AUTO_INSTITUTE \u00b7 MANUAL"
+                    },
+                    "locationCount": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Locationcount"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "siteId",
+                    "name",
+                    "resolution",
+                    "locationCount"
+                ],
+                "title": "SiteVariant"
+            },
+            "SmaaSummary": {
+                "properties": {
+                    "topK": {
+                        "type": "integer",
+                        "minimum": 1.0,
+                        "title": "Topk"
+                    },
+                    "topKAcceptability": {
+                        "type": "number",
+                        "maximum": 1.0,
+                        "minimum": 0.0,
+                        "title": "Topkacceptability"
+                    },
+                    "expectedRank": {
+                        "type": "number",
+                        "minimum": 1.0,
+                        "title": "Expectedrank"
+                    },
+                    "rankAcceptability": {
+                        "items": {
+                            "type": "number"
+                        },
+                        "type": "array",
+                        "title": "Rankacceptability",
+                        "description": "b_i^r for r = 1..len (may be truncated)"
+                    },
+                    "centralWeights": {
+                        "anyOf": [
+                            {
+                                "additionalProperties": {
+                                    "type": "number"
+                                },
+                                "propertyNames": {
+                                    "$ref": "#/components/schemas/CriterionId"
+                                },
+                                "type": "object"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Centralweights"
+                    },
+                    "confidenceFactor": {
+                        "anyOf": [
+                            {
+                                "type": "number",
+                                "maximum": 1.0,
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Confidencefactor"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "topK",
+                    "topKAcceptability",
+                    "expectedRank",
+                    "rankAcceptability",
+                    "centralWeights",
+                    "confidenceFactor"
+                ],
+                "title": "SmaaSummary"
+            },
+            "SponsorClass": {
+                "type": "string",
+                "enum": [
+                    "INDUSTRY",
+                    "ACADEMIC_OR_HOSPITAL",
+                    "GOVERNMENT",
+                    "NETWORK",
+                    "OTHER",
+                    "UNKNOWN"
+                ],
+                "title": "SponsorClass"
+            },
+            "SponsorCount": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "matchKey": {
+                        "type": "string",
+                        "title": "Matchkey"
+                    },
+                    "sponsorClass": {
+                        "$ref": "#/components/schemas/SponsorClass"
+                    },
+                    "trialCount": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Trialcount"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name",
+                    "matchKey",
+                    "sponsorClass",
+                    "trialCount"
+                ],
+                "title": "SponsorCount"
+            },
+            "SponsorOut": {
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "title": "Name"
+                    },
+                    "sponsorClass": {
+                        "$ref": "#/components/schemas/SponsorClass"
+                    },
+                    "classSource": {
+                        "$ref": "#/components/schemas/ClassSource"
+                    },
+                    "isLead": {
+                        "type": "boolean",
+                        "title": "Islead"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "name",
+                    "sponsorClass",
+                    "classSource",
+                    "isLead"
+                ],
+                "title": "SponsorOut"
+            },
+            "StoreCounts": {
+                "properties": {
+                    "registrations": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Registrations"
+                    },
+                    "canonicalTrials": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Canonicaltrials"
+                    },
+                    "siteRecords": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Siterecords"
+                    },
+                    "canonicalSites": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Canonicalsites"
+                    },
+                    "sitesAwaitingReview": {
+                        "type": "integer",
+                        "minimum": 0.0,
+                        "title": "Sitesawaitingreview",
+                        "description": "Site pairs in the review queue"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "registrations",
+                    "canonicalTrials",
+                    "siteRecords",
+                    "canonicalSites",
+                    "sitesAwaitingReview"
+                ],
+                "title": "StoreCounts"
+            },
+            "TimeBasis": {
+                "type": "string",
+                "enum": [
+                    "START_DATE",
+                    "PRIMARY_COMPLETION",
+                    "LAST_UPDATE",
+                    "ACTIVE_OVERLAP"
+                ],
+                "title": "TimeBasis"
+            },
+            "TimeWindowMode": {
+                "type": "string",
+                "enum": [
+                    "HARD",
+                    "DECAY",
+                    "NONE"
+                ],
+                "title": "TimeWindowMode"
+            },
+            "TrialDetailResponse": {
+                "properties": {
+                    "trial": {
+                        "$ref": "#/components/schemas/TrialRef"
+                    },
+                    "sponsors": {
+                        "items": {
+                            "$ref": "#/components/schemas/SponsorOut"
+                        },
+                        "type": "array",
+                        "title": "Sponsors"
+                    },
+                    "conditions": {
+                        "items": {
+                            "$ref": "#/components/schemas/ConditionOut"
+                        },
+                        "type": "array",
+                        "title": "Conditions"
+                    },
+                    "therapeuticAreaBranches": {
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array",
+                        "title": "Therapeuticareabranches"
+                    },
+                    "enrollmentCount": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Enrollmentcount"
+                    },
+                    "enrollmentType": {
+                        "$ref": "#/components/schemas/EnrollmentType"
+                    },
+                    "primaryCompletionDate": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiPartialDate"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "completionDate": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiPartialDate"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "countryStatuses": {
+                        "items": {
+                            "$ref": "#/components/schemas/CountryStatusOut"
+                        },
+                        "type": "array",
+                        "title": "Countrystatuses"
+                    },
+                    "locationSummary": {
+                        "$ref": "#/components/schemas/LocationSummary"
+                    },
+                    "investigators": {
+                        "items": {
+                            "$ref": "#/components/schemas/InvestigatorOut"
+                        },
+                        "type": "array",
+                        "title": "Investigators"
+                    },
+                    "missingFields": {
+                        "items": {
+                            "$ref": "#/components/schemas/MissingFieldOut"
+                        },
+                        "type": "array",
+                        "title": "Missingfields"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "trial",
+                    "sponsors",
+                    "conditions",
+                    "therapeuticAreaBranches",
+                    "enrollmentCount",
+                    "enrollmentType",
+                    "primaryCompletionDate",
+                    "completionDate",
+                    "countryStatuses",
+                    "locationSummary",
+                    "investigators",
+                    "missingFields"
+                ],
+                "title": "TrialDetailResponse"
+            },
+            "TrialRef": {
+                "properties": {
+                    "trialUid": {
+                        "type": "string",
+                        "title": "Trialuid"
+                    },
+                    "registry": {
+                        "$ref": "#/components/schemas/Registry"
+                    },
+                    "registryId": {
+                        "type": "string",
+                        "title": "Registryid"
+                    },
+                    "url": {
+                        "type": "string",
+                        "title": "Url"
+                    },
+                    "title": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Title"
+                    },
+                    "phases": {
+                        "items": {
+                            "$ref": "#/components/schemas/CanonicalPhase"
+                        },
+                        "type": "array",
+                        "title": "Phases"
+                    },
+                    "recruitingNow": {
+                        "$ref": "#/components/schemas/RecruitingNow"
+                    },
+                    "lifecycle": {
+                        "$ref": "#/components/schemas/Lifecycle"
+                    },
+                    "endReason": {
+                        "$ref": "#/components/schemas/EndReason"
+                    },
+                    "recruitmentStatus": {
+                        "$ref": "#/components/schemas/RecruitmentStatus"
+                    },
+                    "enrolledCount": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Enrolledcount"
+                    },
+                    "enrolledType": {
+                        "$ref": "#/components/schemas/EnrollmentType",
+                        "default": "UNKNOWN"
+                    },
+                    "completedParticipantsCount": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Completedparticipantscount"
+                    },
+                    "completedPeriodCount": {
+                        "anyOf": [
+                            {
+                                "type": "integer",
+                                "minimum": 0.0
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Completedperiodcount"
+                    },
+                    "aligned": {
+                        "anyOf": [
+                            {
+                                "type": "boolean"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Aligned"
+                    },
+                    "startDate": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/ApiPartialDate"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "nctId": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Nctid",
+                        "description": "Compatibility field for legacy UI code"
+                    },
+                    "linkedRegistrations": {
+                        "items": {
+                            "$ref": "#/components/schemas/LinkedRegistration"
+                        },
+                        "type": "array",
+                        "title": "Linkedregistrations"
+                    },
+                    "retrievedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "title": "Retrievedat"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "trialUid",
+                    "registry",
+                    "registryId",
+                    "url",
+                    "title",
+                    "phases",
+                    "recruitingNow",
+                    "lifecycle",
+                    "endReason",
+                    "recruitmentStatus",
+                    "enrolledCount",
+                    "enrolledType",
+                    "completedParticipantsCount",
+                    "completedPeriodCount",
+                    "aligned",
+                    "startDate",
+                    "nctId",
+                    "linkedRegistrations",
+                    "retrievedAt"
+                ],
+                "title": "TrialRef",
+                "description": "Compact trial reference used as evidence everywhere in the UI."
+            },
+            "UndatedPolicy": {
+                "type": "string",
+                "enum": [
+                    "EXCLUDE",
+                    "ALL_TIME_ONLY"
+                ],
+                "title": "UndatedPolicy"
+            },
+            "ValueStatus": {
+                "type": "string",
+                "enum": [
+                    "OBSERVED",
+                    "ESTIMATED",
+                    "MISSING"
+                ],
+                "title": "ValueStatus"
+            },
+            "WeightConstraint": {
+                "properties": {
+                    "moreImportant": {
+                        "$ref": "#/components/schemas/CriterionId"
+                    },
+                    "lessImportant": {
+                        "$ref": "#/components/schemas/CriterionId"
+                    }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                    "moreImportant",
+                    "lessImportant"
+                ],
+                "title": "WeightConstraint",
+                "description": "Optional ordinal preference for SMAA: weight(more_important) \u2265 weight(less_important)."
+            }
+        }
+    }
+}

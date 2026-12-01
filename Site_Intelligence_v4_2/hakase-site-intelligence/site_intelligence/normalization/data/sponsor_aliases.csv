@@ -1,0 +1,34 @@
+alias,canonical,match,kind,note
+gsk,glaxosmithkline,first_token,abbreviation,observed: "GSK Investigational Site" vs GlaxoSmithKline
+glaxosmithkline,glaxosmithkline,first_token,same_entity,
+glaxo,glaxosmithkline,first_token,lineage,Glaxo Wellcome / Glaxo Group
+acw,actinogen medical,exact,abbreviation,observed: ASX ticker used in "ACW Investigative Site"
+actinogen,actinogen medical,first_token,same_entity,
+sage,supernus,first_token,lineage,observed: Sage Therapeutics acquired by Supernus Pharmaceuticals
+supernus,supernus,first_token,same_entity,
+bms,bristol myers squibb,exact,abbreviation,
+bristol,bristol myers squibb,first_token,same_entity,
+az,astrazeneca,exact,abbreviation,
+astrazeneca,astrazeneca,first_token,same_entity,
+msd,merck sharp dohme,exact,abbreviation,"MSD = Merck & Co. outside US/Canada; NOT Merck KGaA"
+merck sharp dohme,merck sharp dohme,exact,same_entity,
+roche,roche,first_token,same_entity,
+hoffmann la roche,roche,exact,same_entity,
+f hoffmann la roche,roche,exact,same_entity,
+lilly,eli lilly,first_token,same_entity,
+eli lilly,eli lilly,exact,same_entity,
+boehringer,boehringer ingelheim,first_token,same_entity,
+bi,boehringer ingelheim,exact,abbreviation,
+novartis,novartis,first_token,same_entity,
+pfizer,pfizer,first_token,same_entity,
+sanofi,sanofi,first_token,same_entity,
+takeda,takeda,first_token,same_entity,
+bayer,bayer,first_token,same_entity,
+abbvie,abbvie,first_token,same_entity,
+amgen,amgen,first_token,same_entity,
+biogen,biogen,first_token,same_entity,
+eisai,eisai,first_token,same_entity,
+janssen,janssen,first_token,same_entity,
+novo nordisk,novo nordisk,exact,same_entity,
+novo,novo nordisk,first_token,same_entity,
+gilead,gilead,first_token,same_entity,

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Data: database, NLM MeSH files, built indexes, saved registry payloads (may contain personal data)
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# Local overrides and secrets
+.env
+site_intelligence.local.toml

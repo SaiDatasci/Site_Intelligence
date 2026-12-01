@@ -1,0 +1,25 @@
+# Hakase Site Intelligence — configuration.
+# Relative paths are resolved from this file's directory.
+# Environment variables override these values: SITE_INTEL_DB, SITE_INTEL_DATA_DIR,
+# SITE_INTEL_MESH_DIR, SITE_INTEL_MESH_SOURCE, SITE_INTEL_TRANSPORT, SITE_INTEL_CONFIG (another file).
+
+[paths]
+data_dir        = "data"
+database        = "data/site_intelligence.sqlite3"   # keep on persistent disk; back it up
+mesh_index_dir  = "data/terminology"                  # built index: mesh_index_YYYY.json.gz
+mesh_source_dir = "data/terminology/source"           # put NLM's descYYYY.xml(.gz) and suppYYYY.xml(.gz) here
+
+[ingestion]
+transport       = "auto"   # auto = Python HTTP, falling back to curl on HTTP 403
+batch_size      = 200
+ctgov_page_size = 200
+ctis_page_size  = 20
+
+[api]
+# Keys are NEVER stored here — set SITE_INTEL_API_KEYS / SITE_INTEL_ADMIN_KEYS in the environment.
+allow_anonymous     = false            # true only for local development (or SITE_INTEL_ALLOW_ANONYMOUS=1)
+cors_origins        = ["http://localhost:5173", "http://localhost:3000"]   # your React dev servers
+cache_runs          = 64               # recommendation runs kept in memory
+max_concurrent_runs = 2                # SMAA computations at the same time
+default_limit       = 50               # sites returned per recommendation
+max_limit           = 500

@@ -1,0 +1,16 @@
+{
+  "_comment": "Merge these into YOUR frontend package.json (versions match what was type-checked and built).",
+  "scripts": {
+    "api:types": "openapi-typescript http://127.0.0.1:8100/openapi.json -o src/api/site-intelligence.d.ts --default-non-nullable false",
+    "api:smoke": "tsx --tsconfig tsconfig.json scripts/smoke.tsx"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "react-leaflet": "^4.2.1"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "@types/leaflet": "^1.9.12",
+    "tsx": "^4.19.0"
+  }
+}

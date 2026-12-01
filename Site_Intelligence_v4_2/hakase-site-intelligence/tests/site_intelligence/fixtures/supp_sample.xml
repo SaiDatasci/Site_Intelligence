@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!DOCTYPE SupplementalRecordSet SYSTEM "https://www.nlm.nih.gov/databases/dtd/nlmsupplementalrecordset_20260101.dtd">
+<!-- Test fixture: structure mirrors NLM MeSH supplementary concept XML; content is illustrative, for testing only. -->
+<SupplementalRecordSet LanguageCode="eng">
+ <SupplementalRecord SCRClass="3">
+  <SupplementalRecordUI>C536594</SupplementalRecordUI>
+  <SupplementalRecordName><String>Hereditary Ovarian Tumour Syndrome</String></SupplementalRecordName>
+  <HeadingMappedToList><HeadingMappedTo><DescriptorReferredTo><DescriptorUI>*D010051</DescriptorUI><DescriptorName><String>Ovarian Neoplasms</String></DescriptorName></DescriptorReferredTo></HeadingMappedTo></HeadingMappedToList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M0500001</ConceptUI><ConceptName><String>Hereditary Ovarian Tumour Syndrome</String></ConceptName>
+   <TermList><Term><String>Hereditary Ovarian Tumour Syndrome</String></Term><Term><String>HOTS syndrome</String></Term></TermList></Concept></ConceptList>
+ </SupplementalRecord>
+ <SupplementalRecord SCRClass="3">
+  <SupplementalRecordUI>C567463</SupplementalRecordUI>
+  <SupplementalRecordName><String>Alzheimer Disease, Familial, Type 9</String></SupplementalRecordName>
+  <HeadingMappedToList><HeadingMappedTo><DescriptorReferredTo><DescriptorUI>*D000544</DescriptorUI><DescriptorName><String>Alzheimer Disease</String></DescriptorName></DescriptorReferredTo></HeadingMappedTo></HeadingMappedToList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M0500002</ConceptUI><ConceptName><String>Alzheimer Disease, Familial, Type 9</String></ConceptName>
+   <TermList><Term><String>Alzheimer Disease, Familial, Type 9</String></Term></TermList></Concept></ConceptList>
+ </SupplementalRecord>
+ <SupplementalRecord SCRClass="3">
+  <SupplementalRecordUI>C000723354</SupplementalRecordUI>
+  <SupplementalRecordName><String>Unmapped Rare Syndrome</String></SupplementalRecordName>
+  <HeadingMappedToList><HeadingMappedTo><DescriptorReferredTo><DescriptorUI>*D999999</DescriptorUI></DescriptorReferredTo></HeadingMappedTo></HeadingMappedToList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M0500003</ConceptUI><ConceptName><String>Unmapped Rare Syndrome</String></ConceptName>
+   <TermList><Term><String>Unmapped Rare Syndrome</String></Term></TermList></Concept></ConceptList>
+ </SupplementalRecord>
+ <SupplementalRecord SCRClass="3">
+  <SupplementalRecordUI>C565000</SupplementalRecordUI>
+  <SupplementalRecordName><String>Cold Syndrome, Familial</String></SupplementalRecordName>
+  <HeadingMappedToList><HeadingMappedTo><DescriptorReferredTo><DescriptorUI>*D003139</DescriptorUI></DescriptorReferredTo></HeadingMappedTo></HeadingMappedToList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M0500004</ConceptUI><ConceptName><String>Cold Syndrome, Familial</String></ConceptName>
+   <TermList><Term><String>Cold Syndrome, Familial</String></Term><Term><String>Cold</String></Term></TermList></Concept></ConceptList>
+ </SupplementalRecord>
+ <SupplementalRecord SCRClass="1">
+  <SupplementalRecordUI>C000001</SupplementalRecordUI>
+  <SupplementalRecordName><String>Example Compound</String></SupplementalRecordName>
+  <HeadingMappedToList><HeadingMappedTo><DescriptorReferredTo><DescriptorUI>*D068877</DescriptorUI></DescriptorReferredTo></HeadingMappedTo></HeadingMappedToList>
+  <ConceptList><Concept PreferredConceptYN="Y"><ConceptUI>M0500005</ConceptUI><ConceptName><String>Example Compound</String></ConceptName>
+   <TermList><Term><String>Example Compound</String></Term></TermList></Concept></ConceptList>
+ </SupplementalRecord>
+</SupplementalRecordSet>
